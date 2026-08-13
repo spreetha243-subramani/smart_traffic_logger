@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Dashboard • Smart Traffic Logger{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <span class="eyebrow">TRAFFIC MANAGEMENT SYSTEM</span>
+        <h1>Track violations.<br><span>Manage fines.</span></h1>
+        <p>Digitally record traffic violations, search vehicle history and verify challan status through a unique QR code.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{{ url_for('add_violation') }}">＋ Add Violation</a>
+            <a class="btn btn-ghost" href="{{ url_for('history') }}">View History →</a>
+        </div>
+    </div>
+    <div class="hero-badge">
+        <div class="traffic-light">
+            <span></span><span></span><span></span>
+        </div>
+        <strong>SMART</strong>
+        <small>Digital Challan</small>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">▣</div>
+        <div><span>Total Records</span><strong>{{ total }}</strong></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon pink">!</div>
+        <div><span>Unpaid</span><strong>{{ unpaid }}</strong></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <div><span>Paid</span><strong>{{ paid }}</strong></div>
+    </div>
+</section>
+
+<section class="section-head">
+    <div>
+        <span class="eyebrow">RECENT ACTIVITY</span>
+        <h2>Latest violations</h2>
+    </div>
+    <a class="text-link" href="{{ url_for('history') }}">See all →</a>
+</section>
+
+<div class="table-card">
+    {% if recent %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Vehicle</th>
+                    <th>Violation</th>
+                    <th>Date</th>
+                    <th>Fine</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in recent %}
+                <tr>
+                    <td><a class="id-link" href="{{ url_for('violation_detail', violation_id=v.id) }}">#{{ v.id }}</a></td>
+                    <td><strong>{{ v.vehicle_number }}</strong></td>
+                    <td>{{ v.violation_type }}</td>
+                    <td>{{ v.violation_date.strftime('%d %b %Y') }}</td>
+                    <td>₹{{ '%.2f'|format(v.fine_amount) }}</td>
+                    <td><span class="status {{ v.status|lower }}">{{ v.status }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="empty-state">
+            <div>🚘</div>
+            <h3>No violations yet</h3>
+            <p>Add your first traffic violation record to start the demo.</p>
+            <a class="btn btn-primary" href="{{ url_for('add_violation') }}">Add First Record</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

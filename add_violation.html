@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Add Violation • Smart Traffic Logger{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <span class="eyebrow">NEW RECORD</span>
+    <h1>Add Traffic Violation</h1>
+    <p>Enter the challan details. A unique QR code will be generated automatically.</p>
+</div>
+
+<div class="form-layout">
+    <section class="glass-card">
+        <form method="POST" class="form-grid">
+            <div class="field full">
+                <label for="vehicle_number">Vehicle Number</label>
+                <input id="vehicle_number" name="vehicle_number" type="text" placeholder="e.g. TN 38 AB 1234" maxlength="30" required>
+                <small>Vehicle registration number</small>
+            </div>
+
+            <div class="field">
+                <label for="violation_type">Violation Type</label>
+                <select id="violation_type" name="violation_type" required>
+                    <option value="">Select violation</option>
+                    <option>No Helmet</option>
+                    <option>Overspeeding</option>
+                    <option>Signal Jump</option>
+                    <option>No Parking</option>
+                    <option>Driving Without License</option>
+                    <option>Wrong Route</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="fine_amount">Fine Amount</label>
+                <div class="input-prefix"><span>₹</span><input id="fine_amount" name="fine_amount" type="number" min="0" step="0.01" placeholder="1000" required></div>
+            </div>
+
+            <div class="field">
+                <label for="location">Location</label>
+                <input id="location" name="location" type="text" placeholder="e.g. Gandhipuram" required>
+            </div>
+
+            <div class="field">
+                <label for="violation_date">Date</label>
+                <input id="violation_date" name="violation_date" type="date" value="{{ today }}" required>
+            </div>
+
+            <div class="form-note full">
+                <span>🔐</span>
+                <div><strong>Status starts as Unpaid</strong><p>After payment, the officer can update the status to Paid.</p></div>
+            </div>
+
+            <div class="full form-actions">
+                <a class="btn btn-ghost" href="{{ url_for('index') }}">Cancel</a>
+                <button class="btn btn-primary" type="submit">Create Violation & Generate QR</button>
+            </div>
+        </form>
+    </section>
+
+    <aside class="info-card">
+        <div class="qr-preview-icon">⌗</div>
+        <h3>QR Code Flow</h3>
+        <p>After saving this record, the system creates a QR code linked to its public status page.</p>
+        <div class="mini-flow">
+            <span>1</span><p>Add violation</p>
+            <span>2</span><p>Generate QR</p>
+            <span>3</span><p>Scan with phone</p>
+            <span>4</span><p>View status</p>
+        </div>
+    </aside>
+</div>
+{% endblock %}
